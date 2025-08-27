@@ -1,0 +1,177 @@
+type: collection.insomnia.rest/5.0
+name: FIEC
+meta:
+  id: wrk_34c9aaa28e244bb0a68c25c0609f2862
+  created: 1756273763554
+  modified: 1756281086401
+  description: ""
+collection:
+  - url: http://localhost:5001/api/acessos-banda-larga
+    name: "1"
+    meta:
+      id: req_71ac0b6065e44b838b130ef58f6a3f28
+      created: 1756273763602
+      modified: 1756276565015
+      isPrivate: false
+      description: ""
+      sortKey: -1756273763602
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/11.5.0
+    authentication:
+      type: bearer
+      token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoiYWRtaW4iLCJleHAiOjE3NTYyNzgzMjV9.wP00kPnTVcQboXaWiF_oqEETX4b0NoYgmnlvE9qPTmI
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:5001/api/analise/acessos-por-regiao
+    name: "2"
+    meta:
+      id: req_14d3f8dc7de540e4a5f32fcfc67609d8
+      created: 1756273816354
+      modified: 1756276558063
+      isPrivate: false
+      description: ""
+      sortKey: -1754827987761.5
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/11.5.0
+    authentication:
+      type: bearer
+      token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoiYWRtaW4iLCJleHAiOjE3NTYyNzgzMjV9.wP00kPnTVcQboXaWiF_oqEETX4b0NoYgmnlvE9qPTmI
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:5001/api/analise/acessos-por-uf
+    name: "3"
+    meta:
+      id: req_79b43b9752c44b7d90002489cb9e7fcd
+      created: 1756273820862
+      modified: 1756276549405
+      isPrivate: false
+      description: ""
+      sortKey: -1754105099841.25
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/11.5.0
+    authentication:
+      type: bearer
+      token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoiYWRtaW4iLCJleHAiOjE3NTYyNzgzMjV9.wP00kPnTVcQboXaWiF_oqEETX4b0NoYgmnlvE9qPTmI
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:5001/api/analise/evolucao-tecnologia
+    name: "4"
+    meta:
+      id: req_2f23c4a1270445c6b47919883ec0047c
+      created: 1756273825555
+      modified: 1756276541948
+      isPrivate: false
+      description: ""
+      sortKey: -1753743655881.125
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/11.5.0
+    authentication:
+      type: bearer
+      token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjoiYWRtaW4iLCJleHAiOjE3NTYyNzgzMjV9.wP00kPnTVcQboXaWiF_oqEETX4b0NoYgmnlvE9qPTmI
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:5001/api/login
+    name: Login
+    meta:
+      id: req_b6404880f7b14fd19c836680d78c4881
+      created: 1756276202815
+      modified: 1756276524573
+      isPrivate: false
+      description: ""
+      sortKey: -1756276202815
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        			"username": "admin",
+        			"password": "supersecret"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/11.5.0
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://localhost:5678/webhook-test/qa-dados
+    name: Agente SQL
+    meta:
+      id: req_fe15bf1f355540bbab91a1b5ebe63cd9
+      created: 1756278595397
+      modified: 1756278714768
+      isPrivate: false
+      description: ""
+      sortKey: -1756278595397
+    method: POST
+    body:
+      mimeType: application/json
+      text: |
+        
+        {
+            "pergunta": "Qual o total de acessos por região no último ano?"
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/11.5.0
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_347133f246833a1b02a964e542e1e7c5bec48c78
+    created: 1756273763558
+    modified: 1756273763558
+environments:
+  name: Base Environment
+  meta:
+    id: env_347133f246833a1b02a964e542e1e7c5bec48c78
+    created: 1756273763557
+    modified: 1756273763557
+    isPrivate: false

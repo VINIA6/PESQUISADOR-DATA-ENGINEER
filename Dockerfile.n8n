@@ -1,0 +1,11 @@
+# Começa a partir da imagem oficial do n8n
+FROM n8nio/n8n
+
+# Muda para o usuário root para ter permissão de instalar pacotes
+USER root
+
+# Instala o cliente Docker (docker-cli) usando o gerenciador de pacotes do Alpine Linux
+RUN apk add --no-cache docker-cli
+
+# Volta para o usuário padrão e seguro do n8n
+USER node

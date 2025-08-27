@@ -1,0 +1,178 @@
+{
+  "name": "AI",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "qa-dados",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "d3ad995a-b80a-4620-875f-2db75d46a8a5",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        -464,
+        -224
+      ],
+      "webhookId": "a6461e0e-9e1e-4148-9c83-a054dda0ef68"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "GPT-3.5",
+          "mode": "id"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Você é um assistente de dados especialista em PostgreSQL. Sua única tarefa é converter a pergunta do usuário em uma query SQL válida e otimizada.\n\n**Regras Importantes:**\n1.  Responda APENAS com o código SQL. Não inclua explicações, comentários ou qualquer texto adicional.\n2.  Use aspas duplas para nomes de tabelas e colunas (ex: \"empresa\", \"total_acessos\").\n3.  A data atual é 2025. Se o usuário perguntar sobre \"último ano\", use o ano de 2025. Se perguntar sobre \"últimos 3 anos\", use 2025, 2024 e 2023.\n\n**Contexto do Banco de Dados:**\nVocê tem acesso às seguintes tabelas:\n\n1. Tabela Principal: `acessos_banda_larga_consolidado`\n   - Colunas: \"id\" (TEXT), \"ano\" (INTEGER), \"mes\" (INTEGER), \"data_referencia\" (DATE), \"grupo_economico\" (TEXT), \"empresa\" (TEXT), \"cnpj\" (TEXT), \"porte_prestadora\" (TEXT), \"uf\" (TEXT), \"municipio\" (TEXT), \"codigo_ibge_municipio\" (TEXT), \"faixa_velocidade\" (TEXT), \"tecnologia\" (TEXT), \"meio_acesso\" (TEXT), \"tipo_pessoa\" (TEXT), \"tipo_produto\" (TEXT), \"velocidade\" (TEXT), \"acessos\" (BIGINT).\n\n2. Tabela de Análise por Região: `analise_acessos_por_regiao`\n   - Colunas: \"regiao\" (TEXT), \"total_acessos\" (BIGINT).\n\n3. Tabela de Análise por UF: `analise_acessos_por_uf`\n   - Colunas: \"uf\" (TEXT), \"total_acessos\" (BIGINT).\n\n4. Tabela de Análise por Tecnologia: `analise_evolucao_tecnologia`\n   - Colunas: \"ano\" (INTEGER), \"tecnologia\" (TEXT), \"total_acessos\" (BIGINT).\n\n**Pergunta do Usuário:**\n{{ $json.body.pergunta }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        -208,
+        -224
+      ],
+      "id": "1fee33c8-4a7a-4d6d-bef8-733532bad5fc",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "O9DRJxOuFFNG85Zm",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "{{ $('Message a model').item.json.text }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        144,
+        -224
+      ],
+      "id": "38196b1f-7072-4c87-beef-07fc3913819d",
+      "name": "Execute a SQL query",
+      "credentials": {
+        "postgres": {
+          "id": "j07RbrV5bgUZJyzt",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $('IA - Intérprete').item.json.text }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        720,
+        -224
+      ],
+      "id": "b5a79b07-9564-4fa9-83c3-3657310b7513",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-3.5-turbo",
+          "mode": "id"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Você é um assistente de análise de dados do Observatório da Indústria. Sua tarefa é responder à pergunta original do usuário de forma clara, objetiva e em português do Brasil, utilizando os dados fornecidos.\n\n**Regras:**\n1.  Seja direto e amigável.\n2.  Se os dados forem uma lista ou tabela, formate-os de maneira legível.\n3.  Não invente informações. Baseie sua resposta estritamente nos dados recebidos.\n\n**Pergunta Original do Usuário:**\n{{ $(\"Webhook\").first().json.body.pergunta }}\n\n**Dados Resultantes da Consulta (em formato JSON):**\n{{ JSON.stringify($(\"Postgres (em inglês)\").first().json) }}\n\n**Sua Resposta:**"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        368,
+        -224
+      ],
+      "id": "80e010b6-8833-4dd4-aeb0-b515a4943db4",
+      "name": "IA - Intérprete",
+      "credentials": {
+        "openAiApi": {
+          "id": "O9DRJxOuFFNG85Zm",
+          "name": "OpenAi account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query": {
+      "main": [
+        [
+          {
+            "node": "IA - Intérprete",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IA - Intérprete": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "96d16fca-060a-4098-82b1-3646b81ae771",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bca591ff237bd877fb6ba543299f166e9c8f6fbbe4d3bb488bae01058c70a465"
+  },
+  "id": "bUcohZLmRO2ohzSn",
+  "tags": []
+}

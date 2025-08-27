@@ -1,0 +1,197 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "command": "docker exec data_engineer_FIEC_spark python3 /home/jovyan/work/download.py"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        -1088,
+        -32
+      ],
+      "id": "460341de-5f4e-452d-a769-9977f5e71c9a",
+      "name": "Download Dados Brutos"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7dacf231-4275-4c92-bae8-e40d13edcdc2",
+              "name": "resultadoDownload",
+              "value": "={{ $json[\"stdout\"] ? JSON.parse($json[\"stdout\"]).novos_dados : false }}\n",
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -832,
+        -32
+      ],
+      "id": "f91ce973-edad-4fb2-aaaf-abd158ff1808",
+      "name": "Validação de Download"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "eeeaf893-7552-4302-99e7-f8d1028829cb",
+              "leftValue": "={{ $json[\"resultadoDownload\"] }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -640,
+        -32
+      ],
+      "id": "cfcbbb6f-7119-4f0d-a8c1-a84297b99f0e",
+      "name": "Orquestração"
+    },
+    {
+      "parameters": {
+        "command": "docker exec data_engineer_FIEC_spark python3 /home/jovyan/work/process.py"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        -352,
+        -176
+      ],
+      "id": "13d1b55f-611d-4295-bf5f-2bb6e354ca07",
+      "name": "Processamento"
+    },
+    {
+      "parameters": {
+        "command": "docker exec data_engineer_FIEC_spark python3 /home/jovyan/work/analyze.py"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        -96,
+        -176
+      ],
+      "id": "f586778b-c291-4221-8d73-8b6cdf4818d0",
+      "name": "Análise"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "months",
+              "triggerAtDayOfMonth": 5,
+              "triggerAtHour": 3
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -1312,
+        -32
+      ],
+      "id": "f85f4098-be7f-4a79-aa80-2d2964324a05",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Download Dados Brutos": {
+      "main": [
+        [
+          {
+            "node": "Validação de Download",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validação de Download": {
+      "main": [
+        [
+          {
+            "node": "Orquestração",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Orquestração": {
+      "main": [
+        [
+          {
+            "node": "Processamento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Processamento": {
+      "main": [
+        [
+          {
+            "node": "Análise",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Download Dados Brutos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "599269ee-41d1-4095-b8f5-89d1064b50e9",
+  "meta": {
+    "instanceId": "6e48bdec81dcea1b81ec409954156208e01c91812b87c62645ef6422fd8ef4bb"
+  },
+  "id": "brFpXUiGwivOfoMW",
+  "tags": [
+    {
+      "name": "ETL",
+      "id": "vAsV7YqvOhsJQp61",
+      "createdAt": "2025-08-27T06:17:52.166Z",
+      "updatedAt": "2025-08-27T06:17:52.166Z"
+    }
+  ]
+}
